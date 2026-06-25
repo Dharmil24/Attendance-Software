@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+:root {
+  --font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  @apply bg-slate-50 text-slate-900 transition-colors duration-500 ease-in-out;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+@layer base {
+  * {
+    @apply border-slate-100 dark:border-slate-800 transition-colors duration-300;
+  }
+}
+
+/* Premium Glassmorphism */
+.glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-2xl shadow-slate-200/50;
+}
+
+.dark .glass {
+  @apply bg-slate-900/60 backdrop-blur-xl border border-slate-700/30 shadow-none;
+}
+
+/* Custom Scrollbar for Premium Feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors;
+}
+
+/* Animation Utilities */
+.hover-lift {
+  @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+.active-scale {
+  @apply active:scale-95 transition-transform;
+}
